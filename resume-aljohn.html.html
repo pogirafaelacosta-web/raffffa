@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Resume Form – Aljohn</title>
+
+  <!-- jsPDF CDN -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f2f2f2;
+      padding: 20px;
+    }
+    h1 {
+      text-align: center;
+      color: #333;
+    }
+    form {
+      background: white;
+      padding: 25px;
+      max-width: 600px;
+      margin: auto;
+      border-radius: 15px;
+      box-shadow: 0px 0px 10px rgba(0,0,0,0.2);
+    }
+    label {
+      font-weight: bold;
+      display: block;
+      margin-top: 15px;
+    }
+    input, textarea {
+      width: 100%;
+      padding: 10px;
+      margin-top: 5px;
+      border-radius: 8px;
+      border: 1px solid #aaa;
+    }
+    button {
+      margin-top: 20px;
+      padding: 12px;
+      width: 100%;
+      background: #00bfff;
+      color: white;
+      border: none;
+      border-radius: 8px;
+      font-size: 16px;
+      cursor: pointer;
+    }
+    button:hover {
+      background: #0099cc;
+    }
+
+    /* Error message */
+    #errorMsg {
+      color: red;
+      font-weight: bold;
+      margin-top: 15px;
+      text-align: center;
+      display: none;
+    }
+  </style>
+</head>
+
+<body>
+
+<h1>Resume Form – Aljohn</h1>
+
+<form id="resumeForm">
+  <label>Full Name:</label>
+  <input type="text" id="name" placeholder="Enter full name">
+
+  <label>Email:</label>
+  <input type="email" id="email" placeholder="Enter email">
+
+  <label>Phone:</label>
+  <input type="text" id="phone" placeholder="Enter phone number">
+
+  <label>Address:</label>
+  <input type="text" id="address" placeholder="Enter address">
+
+  <label>Education:</label>
+  <textarea id="education" rows="4" placeholder="Enter educational background"></textarea>
+
+  <label>Skills:</label>
+  <textarea id="skills" rows="4" placeholder="List your skills"></textarea>
+
+  <label>Experience:</label>
+  <textarea id="experience" rows="4" placeholder="Work experience"></textarea>
+
+  <button type="button" onclick="downloadPDF()">Download PDF</button>
+
+  <p id="errorMsg">⚠ Please fill in all fields before downloading the PDF.</p>
+</form>
+
+<script>
+function downloadPDF() {
+  const { jsPDF } = window.jspdf;
+  const doc = new jsPDF();
+
+  // Get values
+  let name = document.getElementById("name").value.trim();
+  let email = document.getElementById("email").value.trim();
+  let phone = document.getElementById("phone").value.trim();
+  let address = document.getElementById("address").value.trim();
+  let education = document.getElementById("education").value.trim();
+  let skills = document.getElementById("skills").value.trim();
+  let experience = document.getElementById("experience").value.trim();
+
+  // Error message reference
+  let errorMsg = document.getElementById("errorMsg");
+
+  // Validation: Check if any field is empty
+  if (!name || !email || !phone || !address || !education || !skills || !experience) {
+    errorMsg.style.display = "block";  // Show error
+    return; // Stop PDF download
+  } else {
+    errorMsg.style.display = "none"; // Hide error if filled
+  }
+
+  // PDF Content
+  doc.setFontSize(18);
+  doc.text("Resume", 15, 15);
+
+  doc.setFontSize(12);
+  doc.text(`Name: ${name}`, 15, 30);
+  doc.text(`Email: ${email}`, 15, 40);
+  doc.text(`Phone: ${phone}`, 15, 50);
+  doc.text(`Address: ${address}`, 15, 60);
+
+  doc.text("Education:", 15, 80);
+  doc.text(education, 15, 90);
+
+  doc.text("Skills:", 15, 120);
+  doc.text(skills, 15, 130);
+
+  doc.text("Experience:", 15, 160);
+  doc.text(experience, 15, 170);
+
+  // Save PDF
+  doc.save(`${name}-Resume.pdf`);
+}
+</script>
+
+</body>
+</html>
